@@ -1,0 +1,6 @@
+if SHIELD_MEKURU
+
+config ZMK_KEYBOARD_NAME
+	default "Mekuru"
+
+endif # SHIELD_MEKURU

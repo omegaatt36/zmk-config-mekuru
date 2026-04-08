@@ -1,0 +1,25 @@
+/*
+ * Mekuru shield overlay for seeeduino_xiao_ble
+ *
+ * D0 = P0.02 → Arrow Left MX switch
+ * D1 = P0.03 → Arrow Right MX switch
+ * D2 = P0.28 → BT Clear All flush button
+ *
+ * All switches connect pin to GND when pressed (active low).
+ * Internal pull-up enabled; no external resistor needed.
+ */
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+    };
+
+    kscan0: kscan0 {
+        compatible = "zmk,kscan-gpio-direct";
+        input-gpios
+            = <&gpio0 2  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* D0 – Left  */
+            , <&gpio0 3  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* D1 – Right */
+            , <&gpio0 28 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* D2 – BT Clear */
+            ;
+    };
+};

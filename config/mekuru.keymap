@@ -1,0 +1,39 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+
+/ {
+    /*
+     * &macro_tap sends key_down + key_up as an atomic operation during macro
+     * execution, independent of the physical key release. This prevents OS-level
+     * auto-repeat even when the button is held down.
+     */
+    macros {
+        pg_left: pg_left {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp LEFT>;
+        };
+
+        pg_right: pg_right {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp RIGHT>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            /* Positions match input-gpios order in kscan0:
+             *   0: D0 (P0.02) -> pg_left
+             *   1: D1 (P0.03) -> pg_right
+             *   2: D2 (P0.28) -> bt BT_CLR_ALL
+             */
+            bindings = <
+                &pg_left    &pg_right    &bt BT_CLR_ALL
+            >;
+        };
+    };
+};
